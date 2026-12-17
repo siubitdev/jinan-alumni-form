@@ -47,7 +47,7 @@
   $$(".feeNum").forEach(function (e) { e.textContent = C.FEE_BASIC; });
   $("#feeBasic").textContent = "HK$" + C.FEE_BASIC;
   if (!C.ENDPOINT) $("#demoBanner").hidden = false;
-  if (C.CONTACT && C.CONTACT.website) $("#homeLink").href = "https://" + C.CONTACT.website.replace(/^https?:\/\//, "");
+  if (C.CONTACT && C.CONTACT.website) $("#homeLink").href = /^https?:\/\//.test(C.CONTACT.website) ? C.CONTACT.website : "http://" + C.CONTACT.website;
 
   function contactLines() {   // each item: Traditional label+value, Simplified (own value or converted), English
     var c = C.CONTACT || {}, z = [], h = [], e = [];
@@ -60,7 +60,7 @@
     return { any: z.length > 0, zh: z.join("　|　"), hans: h.join("　|　"), en: e.join("  |  ") };
   }
   var cl = contactLines();
-  var site = (C.CONTACT && C.CONTACT.website) || "";
+  var site = ((C.CONTACT && C.CONTACT.website) || "").replace(/^https?:\/\//, "");
   var cZh = cl.any ? cl.zh : (site ? "網站：" + site : ""), cEn = cl.any ? cl.en : (site ? "Website: " + site : "");
   var cHans = cl.any ? cl.hans : (site ? "网站：" + site : "");
   $("#picsContact").textContent = cEn ? "Contact the Association: " + cEn : "";

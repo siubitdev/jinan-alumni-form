@@ -31,11 +31,17 @@ window.JNU_CONFIG = {
   FEE_BASIC: 100,            // HK$ — basic member
   MAX_FILE_MB: 5,
 
-  // Contact shown on the success page and in the data statement. TODO: fill in.
+  // Contact shown on the success page and in the data statement.
+  // From the association's website (聯絡我們), filled 2026-12-17. Fax is also where bank pay-in slips go.
   CONTACT: {
-    address: { hant: "", hans: "", en: "" },
-    phone: "", fax: "", whatsapp: "", email: "",
-    website: "www.jnuhkaa.org"
+    address: {
+      hant: "九龍尖沙咀彌敦道58號美麗都大廈9字D1室",
+      hans: "",
+      en: "Flat D1, 9/F, Mirador Mansion, 58 Nathan Road, Tsim Sha Tsui, Kowloon"
+    },
+    phone: "2367 6211", fax: "2367 6216", whatsapp: "+852 6826 2802", email: "jinanhk@yahoo.com",
+    // The current site has no HTTPS; switch to https:// when the new site is live.
+    website: "http://www.jnuhkaa.org"
   },
 
   // Payment details. TODO: fill in when received. Empty values show "to be confirmed".
