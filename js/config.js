@@ -35,9 +35,9 @@ window.JNU_CONFIG = {
   // From the association's website (聯絡我們), filled 2026-12-17. Fax is also where bank pay-in slips go.
   CONTACT: {
     address: {
-      hant: "九龍尖沙咀彌敦道58號美麗都大廈9字D1室",
+      hant: "九龍尖沙咀彌敦道58號\n美麗都大廈9字D1室",   // \n = line break on the success page and in the data statement
       hans: "",
-      en: "Flat D1, 9/F, Mirador Mansion, 58 Nathan Road, Tsim Sha Tsui, Kowloon"
+      en: "Flat D1, 9/F, Mirador Mansion,\n58 Nathan Road, Tsim Sha Tsui, Kowloon"
     },
     phone: "2367 6211", fax: "2367 6216", whatsapp: "+852 6826 2802", email: "jinanhk@yahoo.com",
     // The current site has no HTTPS; switch to https:// when the new site is live.

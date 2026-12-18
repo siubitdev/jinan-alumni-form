@@ -213,3 +213,10 @@ h2 + p.lead{margin-bottom:20px}
 .choices.consent .choice.card:has(input:checked){background:var(--pri-l);border-color:var(--pri)}
 .ctitle{display:block;font-family:var(--serif);font-size:19px;font-weight:700;color:var(--harbour);margin:0 0 6px;line-height:1.4}
 .choices.consent .choice.card b{font-size:inherit}
+
+/* success page: keep-your-reference prompt; contact details one per line */
+.keep{margin:12px auto 12px;max-width:34em;font-size:17px;line-height:1.6;color:var(--ink)}
+.keep b{color:var(--harbour)}
+.refbox .btn{margin:0 0 4px}
+#doneContact,#picsContact,#picsContactZh{white-space:pre-line}
+#doneContact{text-align:left;display:inline-block;max-width:100%}

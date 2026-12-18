@@ -67,15 +67,15 @@
     }
     add("地址", "Address", tr(c.address)); add("電話", "Tel", tr(c.phone)); add("傳真", "Fax", tr(c.fax));
     add("WhatsApp", "WhatsApp", tr(c.whatsapp)); add("電郵", "Email", tr(c.email));
-    return { any: z.length > 0, zh: z.join("　|　"), hans: h.join("　|　"), en: e.join("  |  ") };
+    return { any: z.length > 0, zh: z.join("\n"), hans: h.join("\n"), en: e.join("\n") };   // one item per line (CSS white-space:pre-line)
   }
   var cl = contactLines();
   var site = ((C.CONTACT && C.CONTACT.website) || "").replace(/^https?:\/\//, "");
   var cZh = cl.any ? cl.zh : (site ? "網站：" + site : ""), cEn = cl.any ? cl.en : (site ? "Website: " + site : "");
   var cHans = cl.any ? cl.hans : (site ? "网站：" + site : "");
-  $("#picsContact").textContent = cEn ? "Contact the Association: " + cEn : "";
-  setZhText($("#picsContactZh"), { zh: cZh ? "聯絡本會：" + cZh : "", hans: cHans ? "联络本会：" + cHans : "" });
-  if (cl.any) setBi($("#doneContact"), "如有查詢，請聯絡我們：" + cl.zh, "For enquiries: " + cl.en, "如有查询，请联络我们：" + cl.hans); else $("#doneContact").textContent = "";
+  $("#picsContact").textContent = cEn ? "Contact the Association:\n" + cEn : "";
+  setZhText($("#picsContactZh"), { zh: cZh ? "聯絡本會：\n" + cZh : "", hans: cHans ? "联络本会：\n" + cHans : "" });
+  if (cl.any) setBi($("#doneContact"), "如有查詢，請聯絡我們：\n" + cl.zh, "For enquiries:\n" + cl.en, "如有查询，请联络我们：\n" + cl.hans); else $("#doneContact").textContent = "";
 
   function fillDl(id, rows) {
     var dl = $(id); dl.innerHTML = "";
