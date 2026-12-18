@@ -37,6 +37,11 @@
     el.textContent = t.zh;
   }
 
+  /* Local preview (localhost / 127.0.0.1): send to the local Worker (`npx wrangler dev` in jinan/worker, port 8787,
+     local D1/R2 only), never to the live one. */
+  var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if (LOCAL && C.ENDPOINT) C.ENDPOINT = "http://127.0.0.1:8787/api/apply";
+
   /* ---------- config → page ---------- */
   var ORG = tr(C.ORG || { hant: C.ORG_ZH, en: C.ORG_EN });
   // header name: the markup already splits it like the website (暨南大學 / 香港校友會); replace it only if config.js names another body
@@ -325,8 +330,8 @@
     function render() {
       tsId = window.turnstile.render("#tsBox", {
         // Local preview (localhost / 127.0.0.1) isn't an allowed host for the real key: use Cloudflare's public
-        // always-pass test key there. Its tokens are refused by the Worker, so nothing can be submitted locally.
-        sitekey: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "1x00000000000000000000AA" : C.TURNSTILE_SITEKEY,
+        // always-pass test key there (the local Worker uses the matching test secret).
+        sitekey: LOCAL ? "1x00000000000000000000AA" : C.TURNSTILE_SITEKEY,
         language: lang() === "hans" ? "zh-cn" : lang() === "en" ? "en" : "zh-tw",
         callback: function (t) { tsToken = t; hideError(); },
         "expired-callback": function () { tsToken = ""; },

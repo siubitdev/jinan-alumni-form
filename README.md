@@ -10,7 +10,7 @@ Styled to match the new jnuhkaa.org site (`../site/src/css/site.css`: colours, s
 
 Language: `?lang=hant|hans|en` in the URL wins (the website adds it to every form link, since the two origins can't share localStorage), then the stored choice (`jnu_lang`), then the browser language. Switching language rewrites `?lang=` so a reload keeps it.
 
-Preview locally: `python3 -m http.server 8011 --bind 127.0.0.1` → http://127.0.0.1:8011/ (workspace preview config "jnuhkaa-form"). On localhost / 127.0.0.1 Turnstile uses Cloudflare's always-pass test key; the Worker refuses its tokens, so local submits never reach the database.
+Preview locally: `python3 -m http.server 8011 --bind 127.0.0.1` → http://127.0.0.1:8011/ (workspace preview config "jnuhkaa-form"). On localhost / 127.0.0.1 the form sends to the local Worker (`http://127.0.0.1:8787`, `npx wrangler dev` in `../worker`, local D1/R2, admin at `/admin`) with Turnstile's always-pass test key; it never sends to the live Worker from there.
 
 Embed on the live site: upload the folder (e.g. to `/join/`) or link to it from the "Join" page.
 Backend setup and decisions: see `~/Claude/jinan/README.md`.
