@@ -1,13 +1,16 @@
 # JNU HK Alumni Association — Membership Application Form
 
-Static, bilingual (繁體中文 / English) 4-step membership form. No build step, no dependencies.
+Static, trilingual (繁 / 简 / EN) 5-step membership form. No build step, no dependencies.
+Styled to match the new jnuhkaa.org site (`../site/src/css/site.css`: colours, system font stacks incl. the SC stack for 简, 18px text, header, buttons, language switch).
 
 - `index.html` — the form
 - `css/style.css`, `js/form.js` — styling and logic
 - `js/config.js` — **the only file you normally edit** (endpoint, fee, contact, payment details, logo path)
-- `assets/logo.svg` — placeholder; replace with the real logo (or change `LOGO` in config.js)
+- `assets/logo.png`, `assets/favicon.png` — the association mark, copied from `../site/src/assets/brand/`
 
-Preview locally: `python3 -m http.server 8765 --bind 127.0.0.1` → http://127.0.0.1:8765/
+Language: `?lang=hant|hans|en` in the URL wins (the website adds it to every form link, since the two origins can't share localStorage), then the stored choice (`jnu_lang`), then the browser language. Switching language rewrites `?lang=` so a reload keeps it.
+
+Preview locally: `python3 -m http.server 8011 --bind 127.0.0.1` → http://127.0.0.1:8011/ (workspace preview config "jnuhkaa-form"). On localhost / 127.0.0.1 Turnstile uses Cloudflare's always-pass test key; the Worker refuses its tokens, so local submits never reach the database.
 
 Embed on the live site: upload the folder (e.g. to `/join/`) or link to it from the "Join" page.
 Backend setup and decisions: see `~/Claude/jinan/README.md`.

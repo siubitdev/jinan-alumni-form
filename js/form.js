@@ -39,7 +39,9 @@
 
   /* ---------- config → page ---------- */
   var ORG = tr(C.ORG || { hant: C.ORG_ZH, en: C.ORG_EN });
-  setZhText($("#orgZh"), ORG); $("#orgEn").textContent = ORG.en;
+  // header name: the markup already splits it like the website (暨南大學 / 香港校友會); replace it only if config.js names another body
+  if (ORG.zh !== $("#orgZh").textContent) setZhText($("#orgZh"), ORG);
+  $("#orgEn").textContent = ORG.en;
   setZhText($("#footZh"), ORG); $("#footEn").textContent = ORG.en;
   if (C.LOGO) $("#logo").src = C.LOGO;
   $("#yr").textContent = new Date().getFullYear();
@@ -47,7 +49,10 @@
   $$(".feeNum").forEach(function (e) { e.textContent = C.FEE_BASIC; });
   $("#feeBasic").textContent = "HK$" + C.FEE_BASIC;
   if (!C.ENDPOINT) $("#demoBanner").hidden = false;
-  if (C.CONTACT && C.CONTACT.website) $("#homeLink").href = /^https?:\/\//.test(C.CONTACT.website) ? C.CONTACT.website : "http://" + C.CONTACT.website;
+  if (C.CONTACT && C.CONTACT.website) {
+    var site = /^https?:\/\//.test(C.CONTACT.website) ? C.CONTACT.website : "http://" + C.CONTACT.website;
+    $("#homeLink").href = site; $("#brandLink").href = site;
+  }
 
   function contactLines() {   // each item: Traditional label+value, Simplified (own value or converted), English
     var c = C.CONTACT || {}, z = [], h = [], e = [];
@@ -319,7 +324,9 @@
     if (tsId !== null) return;
     function render() {
       tsId = window.turnstile.render("#tsBox", {
-        sitekey: C.TURNSTILE_SITEKEY,
+        // Local preview (localhost / 127.0.0.1) isn't an allowed host for the real key: use Cloudflare's public
+        // always-pass test key there. Its tokens are refused by the Worker, so nothing can be submitted locally.
+        sitekey: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "1x00000000000000000000AA" : C.TURNSTILE_SITEKEY,
         language: lang() === "hans" ? "zh-cn" : lang() === "en" ? "en" : "zh-tw",
         callback: function (t) { tsToken = t; hideError(); },
         "expired-callback": function () { tsToken = ""; },

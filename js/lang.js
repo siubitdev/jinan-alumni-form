@@ -1,7 +1,10 @@
 /* Language switch: 繁 (Traditional) · 简 (Simplified) · EN (English).
    - Markup carries both languages as <span class="zh">…</span> / <span class="en">…</span>; CSS shows one (html[data-ui]).
    - 简 converts the visible Traditional text in the browser (OpenCC, HK → CN). Stored form values stay Traditional.
-   - <option> texts and placeholders (which can't hold markup) use data-zh/data-en and data-ph-zh/data-ph-en. */
+   - <option> texts and placeholders (which can't hold markup) use data-zh/data-en and data-ph-zh/data-ph-en.
+   - First language: ?lang=hant|hans|en in the URL (the website adds it to its form links, since the two
+     sites are on different origins and can't share localStorage), then the stored choice, then the browser.
+     Switching language rewrites ?lang= in the address bar, so a reload keeps it. */
 (function () {
   "use strict";
   var OC = window.OpenCC;
@@ -20,6 +23,13 @@
     return "會員申請表 · " + o.hant;
   }
 
+  function fromUrl() {
+    try { var v = new URLSearchParams(location.search).get("lang"); return /^(hant|hans|en)$/.test(v || "") ? v : null; }
+    catch (e) { return null; }
+  }
+  function urlLang(l) {   // keep ?lang= in the address bar (and any other params) so a reload stays in this language
+    try { var u = new URL(location.href); u.searchParams.set("lang", l); history.replaceState(history.state, "", u); } catch (e) {}
+  }
   function stored() { try { return localStorage.getItem("jnu_lang"); } catch (e) { return null; } }
   function save(l) { try { localStorage.setItem("jnu_lang", l); } catch (e) {} }
   function skipNode(n) {
@@ -103,7 +113,7 @@
     Array.prototype.forEach.call(document.querySelectorAll(".langsw button"), function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-lang") === l ? "true" : "false");
     });
-    if (persist) save(l);
+    if (persist) { save(l); urlLang(l); }
     document.dispatchEvent(new CustomEvent("jnu:lang", { detail: l }));
   }
 
@@ -114,7 +124,9 @@
   mo.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
 
   window.JNU_LANG = { get: function () { return mode; }, set: set, refresh: function () { set(mode, false); } };
-  var s = stored();
+  var s = fromUrl();
+  if (s) save(s);
+  else s = stored();
   if (!/^(hant|hans|en)$/.test(s || "")) {
     var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
     s = /^zh-(CN|SG|Hans)/i.test(nav) ? "hans" : /^en/i.test(nav) ? "en" : "hant";

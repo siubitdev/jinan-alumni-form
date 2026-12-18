@@ -18,8 +18,8 @@ window.JNU_CONFIG = {
   // The matching secret lives in the Worker (TURNSTILE_SECRET).
   TURNSTILE_SITEKEY: "0x4AAAAAAFMxOmvnCk0ahLAY",
 
-  // Logo: replace assets/logo.svg, or point this at e.g. "assets/logo.png"
-  LOGO: "assets/logo.svg",
+  // Logo: the association mark (same file as the website, src/assets/brand/logo-mark.png)
+  LOGO: "assets/logo.png",
 
   // Association name (header, footer, browser tab title)
   ORG: {
