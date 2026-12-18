@@ -335,7 +335,11 @@
         language: lang() === "hans" ? "zh-cn" : lang() === "en" ? "en" : "zh-tw",
         callback: function (t) { tsToken = t; hideError(); },
         "expired-callback": function () { tsToken = ""; },
-        "error-callback": function () { tsToken = ""; }
+        "error-callback": function () {   // e.g. 600010: the browser failed Cloudflare's check (automation, strict privacy add-ons, old browser)
+          tsToken = "";
+          showError(bi("驗證未能完成。請稍候再試；如仍不成功，請用其他瀏覽器（例如 Chrome 或 Safari）開啟本頁，或聯絡本會。",
+                       "The human check could not be completed. Please try again; if it still fails, open this page in another browser (e.g. Chrome or Safari) or contact the Association."));
+        }
       });
     }
     if (window.turnstile) return render();

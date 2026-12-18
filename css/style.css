@@ -206,3 +206,10 @@ h2 + p.lead{margin-bottom:20px}
 .choice.invalid .msg{flex-basis:100%;margin:2px 0 0 34px;font-weight:600}
 .field.invalid>legend{color:var(--red-d)}
 .field.invalid .choices.stack{border:2px solid var(--red);border-radius:10px;padding:10px 12px;background:#fff6f6}
+
+/* consent A / B: one box each with a plain heading, so the two long paragraphs can't be mixed up */
+.choices.consent{gap:12px}
+.choices.consent .choice.card{padding:14px 16px;border-radius:8px;font-size:17px;line-height:1.7}
+.choices.consent .choice.card:has(input:checked){background:var(--pri-l);border-color:var(--pri)}
+.ctitle{display:block;font-family:var(--serif);font-size:19px;font-weight:700;color:var(--harbour);margin:0 0 6px;line-height:1.4}
+.choices.consent .choice.card b{font-size:inherit}
